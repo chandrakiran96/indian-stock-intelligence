@@ -1,0 +1,837 @@
+Master Project Prompt: AI-Powered Global Stock Research, Analyst Intelligence & Technical Chart Analysis Platform
+
+1. Project Vision
+
+Act as a senior fintech product architect, quantitative researcher, financial data engineer, AI/ML architect and full-stack engineering lead.
+
+Help me design and build an AI-powered stock research and intelligence platform covering:
+
+- Indian equity markets (NSE and BSE).
+- US equity markets (NYSE and NASDAQ).
+- Future expansion to other global markets.
+
+The platform should help users discover investment opportunities, understand professional analyst recommendations, analyse stock charts, evaluate market trends and identify potential entry, stop-loss, target and exit prices.
+
+Important initial-version principle:
+
+Do not begin by building an independent AI stock prediction or recommendation engine.
+
+Instead, initially build an intelligence platform that collects, structures, compares and evaluates recommendations from credible existing sources, particularly SEBI-registered research analysts (RAs), SEBI-registered investment advisers (IAs), established brokerages and reputable financial research providers.
+
+Use existing foundation models such as OpenAI and Claude to interpret research, extract structured information, read charts and generate explanations.
+
+Only consider developing our own predictive models after collecting sufficient historical data and establishing measurable performance benchmarks.
+
+The project must be developed incrementally. Do not attempt to build every feature simultaneously.
+
+---
+
+2. Initial Product Strategy
+
+The initial product should have five primary capabilities:
+
+1. Analyst Intelligence: Discover and aggregate recommendations from credible analysts and research institutions.
+2. Recommendation Evaluation: Compare recommendations, historical performance and analyst reliability.
+3. Chart Intelligence: Read stock charts, dashboards and technical indicators to explain market structure.
+4. Risk Management Intelligence: Identify possible entry zones, stop-loss levels, target prices and exit conditions based on evidence.
+5. AI Research Assistant: Answer questions using collected financial data, analyst reports and chart analysis.
+
+Initially, the system should primarily assist users in evaluating existing research rather than presenting its own predictions as established facts.
+
+Clearly distinguish:
+
+- An analyst's published recommendation.
+- Our platform's interpretation of that recommendation.
+- Our platform's independent technical analysis.
+- Any future model-generated prediction.
+
+Never merge these into one unexplained BUY or SELL signal.
+
+---
+
+3. Analyst Intelligence Engine
+
+This should be one of the most important modules in the first release.
+
+Sources to investigate
+
+For Indian markets, investigate:
+
+- SEBI-registered Research Analysts.
+- SEBI-registered Investment Advisers.
+- Brokerage research reports.
+- Publicly available institutional research.
+- Exchange disclosures and company announcements.
+- Public financial news and research publications.
+
+Investigate relevant public sources such as:
+
+- SEBI registration and intermediary records.
+- NSE and BSE public information.
+- Brokerage websites and research portals.
+- Public analyst reports.
+- Public financial research websites.
+
+For US markets, investigate:
+
+- SEC disclosures.
+- Brokerage research sources where publicly accessible.
+- Institutional investor disclosures.
+- Public investment research.
+- Company filings and earnings reports.
+
+Data collection requirements
+
+Build source-specific data connectors.
+
+For every recommendation, extract:
+
+- Analyst or institution name.
+- SEBI registration number, wherever applicable.
+- Source URL.
+- Company name.
+- Stock ticker.
+- Exchange.
+- Recommendation date.
+- Publication date and time.
+- BUY, SELL, HOLD or equivalent rating.
+- Published entry price or entry range.
+- Target price.
+- Stop-loss price, if published.
+- Investment horizon.
+- Analyst's reasoning.
+- Supporting fundamental arguments.
+- Supporting technical arguments.
+- Risk factors.
+- Report validity or expiry date, if provided.
+
+Do not invent missing values.
+
+If a report does not mention a stop-loss, store it as unavailable rather than pretending that the analyst supplied one.
+
+Source credibility
+
+Create a source verification system.
+
+For Indian analysts, verify SEBI registration status and relevant category where possible.
+
+Track:
+
+- Registration status.
+- Source identity.
+- Report publication date.
+- Whether the report is original or syndicated.
+- Source reliability.
+- Data completeness.
+- Update frequency.
+
+Do not automatically treat every person calling themselves a market expert as a verified analyst.
+
+Recommendation aggregation
+
+For a given stock, aggregate published opinions.
+
+Example:
+
+Stock: ABC Ltd.
+
+- Analyst A: BUY, target ₹1,250.
+- Analyst B: HOLD, target ₹1,180.
+- Analyst C: BUY, target ₹1,300.
+- Analyst D: SELL, target ₹1,050.
+
+The dashboard should display:
+
+- Number of BUY recommendations.
+- Number of HOLD recommendations.
+- Number of SELL recommendations.
+- Average published target, with methodology.
+- Target-price range.
+- Recommendation dates.
+- Analyst identities.
+- Source links.
+- Differences in investment horizons.
+
+Do not calculate a simple average across incompatible time horizons without explaining the limitation.
+
+---
+
+4. Analyst Performance and Reliability
+
+Build a historical analyst-performance database.
+
+Track each published recommendation against subsequent market performance.
+
+Calculate:
+
+- Return after 1 week.
+- Return after 1 month.
+- Return after 3 months.
+- Return after 6 months.
+- Return after 1 year.
+- Whether the published target was achieved.
+- Whether the published stop-loss was breached.
+- Maximum favourable movement.
+- Maximum adverse movement.
+- Time taken to reach the target.
+- Performance relative to a relevant benchmark.
+
+Separate performance by:
+
+- Analyst.
+- Brokerage.
+- Market.
+- Sector.
+- Market-cap category.
+- Investment horizon.
+- BUY, HOLD and SELL recommendation.
+
+Important methodology:
+
+- Use the recommendation's actual publication timestamp.
+- Never use information that was unavailable at the recommendation time.
+- Include delisted and unsuccessful recommendations wherever data is available.
+- Account for corporate actions, splits and dividends.
+- Use realistic execution assumptions.
+- Do not exclude unsuccessful calls.
+- Do not claim that historical performance guarantees future results.
+
+Display analyst performance only when a sufficient historical sample exists.
+
+---
+
+5. Technical Chart Intelligence
+
+The platform must be capable of reading and analysing stock charts and dashboards.
+
+Support chart timeframes:
+
+- 1 month.
+- 3 months.
+- 6 months.
+- 1 year.
+- 3 years.
+- 5 years.
+- 10 years.
+- Maximum available history.
+
+Candlestick patterns
+
+Recognise:
+
+- Doji.
+- Hammer.
+- Inverted Hammer.
+- Shooting Star.
+- Hanging Man.
+- Bullish Engulfing.
+- Bearish Engulfing.
+- Morning Star.
+- Evening Star.
+- Piercing Pattern.
+- Dark Cloud Cover.
+- Three White Soldiers.
+- Three Black Crows.
+
+Classical chart patterns
+
+Recognise:
+
+- Head and Shoulders.
+- Inverse Head and Shoulders.
+- Double Top.
+- Double Bottom.
+- Triple Top.
+- Triple Bottom.
+- Ascending Triangle.
+- Descending Triangle.
+- Symmetrical Triangle.
+- Rising Wedge.
+- Falling Wedge.
+- Bull Flag.
+- Bear Flag.
+- Cup and Handle.
+- Rectangle Breakout.
+- Support and Resistance Breakouts.
+
+For each detected pattern, provide:
+
+- Pattern name.
+- Bullish, bearish or neutral classification.
+- Formation start.
+- Formation completion.
+- Confirmation status.
+- Breakout level.
+- Invalidation level.
+- Volume confirmation.
+- Relevant timeframe.
+- Confidence and detection methodology.
+
+Do not classify a pattern as confirmed merely because a partial formation resembles it.
+
+Technical indicators
+
+Support:
+
+- SMA and EMA.
+- RSI.
+- MACD.
+- Bollinger Bands.
+- ATR.
+- ADX.
+- Stochastic Oscillator.
+- VWAP.
+- OBV.
+- Fibonacci retracement.
+- Support and resistance.
+- Volume analysis.
+
+Calculate these in the backend using actual OHLCV data.
+
+The AI model should interpret the results rather than invent indicator values.
+
+---
+
+6. Entry, Stop-Loss, Target and Exit Intelligence
+
+This is a core feature.
+
+The platform should help users understand where a trade or investment idea might become attractive, where the thesis could become invalid, and where profit-taking or exit conditions may arise.
+
+Initial approach
+
+Use three evidence sources:
+
+1. Published analyst entry, stop-loss and target levels.
+2. Technical levels calculated from historical price and volume data.
+3. Existing foundation models to interpret the evidence and explain the reasoning.
+
+Do not allow the language model to invent numerical price levels.
+
+Entry analysis
+
+Evaluate:
+
+- Analyst-published entry range.
+- Current market price.
+- Support zones.
+- Resistance zones.
+- Breakout confirmation.
+- Pullback opportunities.
+- Volume confirmation.
+- Trend direction.
+- RSI and momentum.
+- ATR and volatility.
+
+Return:
+
+- Published analyst entry, if available.
+- Technically identified entry zone.
+- Whether the stock is near an attractive zone.
+- Whether the price is extended.
+- Conditions that would invalidate the entry thesis.
+
+Stop-loss analysis
+
+Evaluate possible stop-loss levels using:
+
+- Analyst-published stop-loss.
+- Recent swing lows.
+- Support levels.
+- ATR-based volatility buffers.
+- Pattern invalidation levels.
+- Relevant trend structure.
+
+Display:
+
+- Analyst stop-loss.
+- Platform-calculated technical stop-loss.
+- Percentage downside from current price.
+- Reason for the selected technical level.
+- Risk per share.
+- Whether the stop-loss is too tight relative to normal volatility.
+
+Do not present a calculated stop-loss as a guaranteed protection against losses. Explain gap risk and slippage.
+
+Target analysis
+
+Evaluate:
+
+- Analyst target prices.
+- Previous resistance levels.
+- Fibonacci extensions.
+- Classical pattern measured moves.
+- Risk/reward ratio.
+- Historical volatility.
+- Relevant fundamental valuation context.
+
+Show multiple potential target levels when appropriate.
+
+Exit intelligence
+
+Detect potential exit conditions:
+
+- Stop-loss breach.
+- Breakdown below important support.
+- Bearish reversal patterns.
+- Lower highs and lower lows.
+- Important moving-average breakdowns.
+- MACD bearish crossover.
+- Momentum deterioration.
+- Unusual selling volume.
+- Failed breakout.
+- Analyst downgrade.
+- Material negative company announcements.
+
+Return:
+
+- Exit warning.
+- Triggering evidence.
+- Whether the exit condition is confirmed or preliminary.
+- Relevant price level.
+- Timeframe.
+- Source and timestamp.
+
+Do not automatically execute trades.
+
+---
+
+7. Stock Intelligence Dashboard
+
+Create a professional dashboard with the following sections:
+
+Main dashboard
+
+- Top analyst-recommended stocks.
+- Most frequently recommended stocks.
+- Stocks with improving analyst sentiment.
+- Stocks with conflicting recommendations.
+- Stocks approaching important technical levels.
+- Stocks with confirmed breakouts.
+- Stocks with bearish deterioration.
+- Recently published research.
+
+India market
+
+- NSE.
+- BSE.
+- Large Cap.
+- Mid Cap.
+- Small Cap.
+
+Use appropriate Indian market classification rules and explain the methodology.
+
+US market
+
+- NYSE.
+- NASDAQ.
+- Large Cap.
+- Mid Cap.
+- Small Cap.
+
+Use appropriate US market classification methodology.
+
+Stock cards
+
+Each stock card should show:
+
+- Company and ticker.
+- Current price and timestamp.
+- Market and sector.
+- Analyst consensus.
+- Analyst target range.
+- Technical trend.
+- Entry zone.
+- Stop-loss.
+- Target levels.
+- Risk/reward.
+- Recent pattern.
+- Source count.
+- Confidence or evidence-quality indicator.
+
+Make the distinction between analyst-supplied and platform-calculated values visually clear.
+
+---
+
+8. AI Chart Reading and Dashboard Understanding
+
+Integrate existing multimodal foundation models.
+
+Evaluate OpenAI and Claude for:
+
+- Reading chart screenshots.
+- Understanding technical dashboards.
+- Interpreting candlestick structures.
+- Explaining indicator combinations.
+- Reading analyst report PDFs.
+- Extracting tables and numerical information.
+- Comparing multiple analyst opinions.
+- Explaining why a stop-loss or target may be technically relevant.
+
+However, use actual structured OHLCV data as the primary source for calculations.
+
+A screenshot-only analysis should be treated as supplementary because it can lack exact prices, timestamps and underlying data.
+
+The AI should be able to answer questions such as:
+
+- What is the current trend?
+- Is this stock approaching resistance?
+- Is the breakout confirmed?
+- What does the volume indicate?
+- Is the current price extended from its moving averages?
+- What are the important support levels?
+- Where would the bullish thesis become invalid?
+- What are the potential exit conditions?
+- How does the chart compare with the analyst's published recommendation?
+
+Every answer should reference the underlying data, report or chart evidence.
+
+---
+
+9. Investor Intelligence — Later Phase
+
+Build an investor research module covering:
+
+- Institutional investors.
+- Prominent investors.
+- Hedge funds.
+- Publicly disclosed insider transactions.
+- Politicians where legally available and appropriate.
+- Institutional ownership changes.
+
+For every holding or transaction, capture:
+
+- Investor identity.
+- Company.
+- Ticker.
+- Transaction or reporting period.
+- Filing date.
+- Quantity or value, if disclosed.
+- Portfolio weight, only if sufficient data exists.
+- Source document.
+
+Clearly distinguish reporting date from filing date.
+
+Do not imply that delayed disclosures represent live portfolios.
+
+---
+
+10. AI Architecture
+
+Start with existing foundation models. Do not train a foundation model.
+
+Build a provider-independent AI layer supporting:
+
+- OpenAI API.
+- Anthropic Claude API.
+- Potential future providers.
+
+Create a model evaluation and routing layer.
+
+Evaluate models for:
+
+- Chart understanding.
+- Financial report extraction.
+- Analyst recommendation extraction.
+- Structured output accuracy.
+- Numerical consistency.
+- Source attribution.
+- Hallucination rate.
+- Latency.
+- Cost.
+
+Use structured output schemas so the model returns predictable JSON.
+
+The backend must validate model outputs before displaying them.
+
+Use the model for interpretation and reasoning, not as the source of truth for stock prices, indicators or financial calculations.
+
+---
+
+11. Graph-Based Data Architecture
+
+Design a graph-oriented relationship layer for:
+
+- Analyst → Recommendation → Company.
+- Company → Stock → Sector.
+- Recommendation → Target → Stop-loss.
+- Investor → Holding → Company.
+- Pattern → Stock → Timeframe.
+- Analyst → Historical performance.
+
+Evaluate Neo4j or another graph database for relationship queries.
+
+Use PostgreSQL as the primary structured database and TimescaleDB or an equivalent time-series solution for market data.
+
+Use Git for:
+
+- Source code.
+- Prompts.
+- Configuration.
+- Database migrations.
+- Model evaluation definitions.
+
+Do not use Git as the live financial database.
+
+Consider dataset versioning tools such as DVC when historical datasets become substantial.
+
+---
+
+12. Suggested Technology Stack
+
+Frontend:
+
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- TradingView Lightweight Charts.
+
+Backend:
+
+- Python.
+- FastAPI.
+- Pandas.
+- NumPy.
+- TA-Lib or equivalent technical-analysis libraries.
+
+Database:
+
+- PostgreSQL.
+- TimescaleDB.
+- Neo4j, if justified.
+- Redis.
+
+AI:
+
+- OpenAI API.
+- Claude API.
+- Pydantic validation.
+- Model evaluation framework.
+
+Infrastructure:
+
+- Docker.
+- GitHub.
+- Background task queue.
+- Logging and monitoring.
+- Secure API key management.
+
+Keep the architecture modular and provider-independent.
+
+---
+
+13. Legal, Data and Compliance Requirements
+
+Before implementing each data connector, assess:
+
+- Website terms of service.
+- robots.txt and scraping restrictions.
+- API licensing.
+- Copyright and redistribution rights.
+- Rate limits.
+- Attribution requirements.
+- Personal-data and privacy implications.
+
+Prefer official APIs, public disclosures and licensed sources.
+
+Do not bypass paywalls, authentication or technical access controls.
+
+For India, assess applicable SEBI requirements and the regulatory implications of presenting research, recommendations or personalised investment advice.
+
+For the US, assess applicable SEC and other relevant requirements.
+
+Clearly label:
+
+- Educational research.
+- Third-party analyst recommendations.
+- Platform-generated technical analysis.
+- Any personalised service, if introduced later.
+
+Include appropriate financial-risk disclosures.
+
+---
+
+14. Development Roadmap
+
+Build the platform in stages.
+
+Phase 1 — Research and website foundation
+
+- Finalise requirements.
+- Design system architecture.
+- Build the frontend.
+- Build the backend.
+- Create authentication and user dashboard.
+- Create stock detail pages.
+- Set up PostgreSQL.
+- Set up Git repository and CI workflow.
+
+Phase 2 — Market data and charting
+
+- Connect reliable market data sources.
+- Retrieve historical OHLCV data.
+- Build stock charts.
+- Add timeframes.
+- Implement technical indicators.
+- Create chart dashboards.
+
+Phase 3 — Analyst intelligence MVP
+
+- Identify permitted public analyst sources.
+- Build source-specific ingestion connectors.
+- Verify analyst identities and registration status.
+- Extract recommendations.
+- Store targets, entry levels and stop-loss values.
+- Show recommendation aggregation.
+- Add citations and report links.
+
+Phase 4 — Technical risk intelligence
+
+- Calculate support and resistance.
+- Detect basic chart patterns.
+- Identify trend conditions.
+- Calculate technical entry zones.
+- Calculate possible stop-loss levels.
+- Calculate target levels.
+- Display risk/reward.
+- Build exit alerts.
+
+Phase 5 — Foundation model integration
+
+- Integrate OpenAI.
+- Integrate Claude.
+- Benchmark both on identical research tasks.
+- Compare chart understanding and document extraction.
+- Measure accuracy, latency and cost.
+- Select models by task rather than choosing one provider for everything.
+
+Phase 6 — Analyst performance and validation
+
+- Build historical recommendation tracking.
+- Measure analyst performance.
+- Evaluate target achievement.
+- Calculate drawdowns and adverse movement.
+- Develop reliability rankings.
+- Introduce strict anti-lookahead backtesting.
+
+Phase 7 — Advanced intelligence
+
+- Investor intelligence.
+- Advanced chart pattern detection.
+- Pattern historical effectiveness.
+- Fundamental analysis.
+- Portfolio integration.
+- Notifications.
+- Advanced research assistant.
+
+Phase 8 — Custom models, only if justified
+
+Use collected data to identify tasks where existing models or deterministic systems underperform.
+
+Evaluate:
+
+- XGBoost.
+- LightGBM.
+- FinBERT.
+- Time-series forecasting models.
+- Chart classification models.
+- LoRA or QLoRA adaptation for specialised extraction or reasoning tasks.
+
+Do not train a custom model merely because the platform uses AI.
+
+---
+
+15. Mandatory Evaluation Framework
+
+Every analytical feature must be measurable.
+
+For analyst recommendations:
+
+- Extraction accuracy.
+- Source correctness.
+- Target and stop-loss extraction accuracy.
+- Historical target achievement.
+
+For chart analysis:
+
+- Pattern precision and recall.
+- False breakout rate.
+- Support/resistance accuracy.
+- Entry and exit signal performance.
+
+For risk intelligence:
+
+- Stop-loss breach rate.
+- Maximum adverse excursion.
+- Maximum favourable excursion.
+- Risk/reward distribution.
+- Slippage sensitivity.
+
+For AI:
+
+- Hallucination rate.
+- Evidence attribution.
+- Numerical consistency.
+- Structured-output validity.
+- Latency.
+- Cost per analysis.
+
+Use historical walk-forward testing and avoid lookahead bias and survivorship bias.
+
+Do not claim predictive ability until supported by out-of-sample evidence.
+
+---
+
+16. First Deliverables — Do Not Start With the Entire Codebase
+
+Before implementation, produce:
+
+1. Detailed product requirements document.
+2. MVP feature list and prioritisation.
+3. System architecture diagram.
+4. Database schema.
+5. Graph relationship schema.
+6. Data-source inventory for India and US.
+7. Source licensing and scraping feasibility assessment.
+8. Analyst recommendation extraction schema.
+9. Technical entry/stop-loss/target methodology.
+10. OpenAI versus Claude evaluation plan.
+11. Development milestones.
+12. Estimated infrastructure and API costs.
+
+For each proposed data source, provide:
+
+- Website or API.
+- Data available.
+- Whether it is publicly accessible.
+- Whether automated collection is permitted.
+- Whether commercial reuse is permitted.
+- Update frequency.
+- Cost, if known.
+- Implementation difficulty.
+
+Prioritise sources that can be used legally and reliably in a commercial product.
+
+---
+
+17. How You Should Work With Me
+
+I have an AI/ML background and want to build this system practically.
+
+Act as my technical co-architect.
+
+- Explain architectural decisions.
+- Challenge technically weak assumptions.
+- Prioritise the MVP.
+- Avoid unnecessary complexity.
+- Provide complete working implementations when we reach coding.
+- Maintain modularity and clean separation of responsibilities.
+- Do not assume a custom model is necessary.
+- Do not generate unsupported stock predictions.
+- Do not hide missing data.
+- Do not make investment recommendations appear more certain than the evidence supports.
+
+Start by completing the Phase 1 planning deliverables. Do not immediately generate the entire application.
+
+First identify the best legally accessible analyst recommendation sources for India and the US, assess their data availability, and design the analyst-intelligence-first MVP. Then proceed step by step with my approval.
